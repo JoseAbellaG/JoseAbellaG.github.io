@@ -3,6 +3,11 @@
   "email": "joselabellag@gmail.com",
   "github": "https://github.com/JoseAbellaG",
   "url": "https://joseabellag.github.io",
+  "research_papers": [
+    {"title": "Oceanic influence on Chiricahua Mountains drought observed in a 383-year Douglas fir reconstruction", "journal": "Tree-Ring Research", "url": "https://doi.org/10.3959/TRR2020-7"},
+    {"title": "Multidecadal climate variability in the southern region of the California Current System during the last 1800 years", "journal": "Paleoceanography and Paleoclimatology", "url": "https://doi.org/10.1029/2019PA003825"},
+    {"title": "A century of streamwater quality degradation by input from urban water infrastructure as revealed by tree-ring records", "journal": "Environmental Research Letters", "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aeb560/meta"}
+  ],
   "field_photo": "/assets/imagenes/159dbd25890f-bloghead.jpg",
   "landscape": "/assets/imagenes/e08bf5a7a062-1005228352.jpg",
   "en": {
