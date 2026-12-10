@@ -1,0 +1,52 @@
+{
+  "name": "Jose L. Abella Gutiérrez",
+  "email": "joselabellag@gmail.com",
+  "github": "https://github.com/JoseAbellaG",
+  "url": "https://joseabellag.github.io",
+  "field_photo": "/assets/imagenes/159dbd25890f-bloghead.jpg",
+  "landscape": "/assets/imagenes/e08bf5a7a062-1005228352.jpg",
+  "en": {
+    "role": "Paleoecologist · Climate & environment",
+    "headline": "Reading the past.<br>Understanding change.",
+    "intro": "I study natural archives to understand how climate and environments change through time — and what that history can tell us about the world today.",
+    "about_title": "A longer perspective on a changing planet.",
+    "about": [
+      "I am a paleoecologist working with tree rings, marine sediments, bivalve shells and speleothems. These natural archives help extend our understanding of climate beyond the relatively short span of instrumental observations.",
+      "My research brings together stable isotopes, X-ray fluorescence and growth-ring measurements to explore environmental variability, ocean–climate connections and water resources.",
+      "I am especially interested in the recent past: the centuries and millennia that connect environmental change with the history of ecosystems and human societies."
+    ],
+    "personal": "Beyond research, I am a hobby woodworker and outdoor enthusiast.",
+    "research_title": "Different archives. Connected questions.",
+    "research": [
+      ["Tree rings & hydroclimate", "Reconstructing drought, precipitation and streamflow, and exploring how trees record environmental change."],
+      ["Oceans & climate variability", "Using marine sediments and geochemical proxies to study productivity, ocean conditions and climate variability across decades and centuries."],
+      ["Water & environmental history", "Bringing a longer-term perspective to water resources, cave records and the environmental effects of urban infrastructure."]
+    ],
+    "archive_title": "Science, stories and the history of our planet.",
+    "archive_intro": "Paleociencia is my Spanish-language science communication archive. It connects the tools of paleoscience with climate, ecosystems and human history. The original articles from 2016–2017 remain here to explore.",
+    "contact_title": "Let’s talk science.",
+    "contact_intro": "For research collaborations, scientific enquiries or science communication, you can reach me by email."
+  },
+  "es": {
+    "role": "Paleoecólogo · Clima y medio ambiente",
+    "headline": "Leer el pasado.<br>Comprender el cambio.",
+    "intro": "Estudio archivos naturales para entender cómo cambian el clima y el medio ambiente a lo largo del tiempo, y qué nos cuenta esa historia sobre el mundo actual.",
+    "about_title": "Una perspectiva temporal para un planeta cambiante.",
+    "about": [
+      "Soy paleoecólogo y trabajo con anillos de árboles, sedimentos marinos, conchas de bivalvos y espeleotemas. Estos archivos naturales permiten conocer el clima más allá del periodo relativamente corto que abarcan las observaciones instrumentales.",
+      "Mi investigación combina isótopos estables, fluorescencia de rayos X y mediciones de anillos de crecimiento para estudiar la variabilidad ambiental, las conexiones entre océano y clima y los recursos hídricos.",
+      "Me interesa especialmente el pasado reciente: los siglos y milenios que conectan los cambios ambientales con la historia de los ecosistemas y las sociedades humanas."
+    ],
+    "personal": "Fuera de la investigación, soy aficionado a la carpintería y disfruto de la naturaleza y las actividades al aire libre.",
+    "research_title": "Distintos archivos. Preguntas conectadas.",
+    "research": [
+      ["Anillos de árboles e hidroclima", "Reconstrucción de sequías, precipitación y caudales, y estudio de cómo los árboles registran los cambios ambientales."],
+      ["Océanos y variabilidad climática", "Sedimentos marinos e indicadores geoquímicos para estudiar productividad, condiciones oceánicas y variabilidad climática a escala de décadas y siglos."],
+      ["Agua e historia ambiental", "Una perspectiva temporal sobre los recursos hídricos, los registros de cuevas y los efectos ambientales de las infraestructuras urbanas."]
+    ],
+    "archive_title": "Ciencia, historias y el pasado de nuestro planeta.",
+    "archive_intro": "Paleociencia es mi archivo de divulgación científica en español. Conecta las herramientas de la paleociencia con el clima, los ecosistemas y la historia humana. Aquí puedes seguir explorando los artículos originales de 2016–2017.",
+    "contact_title": "Hablemos de ciencia.",
+    "contact_intro": "Puedes escribirme para colaboraciones de investigación, consultas científicas o actividades de divulgación."
+  }
+}
