@@ -47,6 +47,6 @@ Se han conservado los textos, fechas, imágenes y créditos disponibles en la re
 
 Queda un enlace histórico sin contenido recuperado, conservado en `content/legacy-links.json`. No se ha comprobado la vigencia de todos los enlaces a sitios externos. Las posibles páginas ocultas de Weebly y una entrada de menú «Cronología» no se pudieron auditar; sí se incluyen las páginas sobre dataciones relativas y absolutas.
 
-El CV conserva la información de la copia de octubre de 2026; no se han actualizado automáticamente cargos, proyectos o estados de publicación. Revisar estos datos antes de considerarlo actualizado.
+El CV en inglés se actualizó en diciembre de 2026. Los cambios se hacen en content/cv.html.
 
 No se concede una licencia general sobre las fotografías o el material de terceros: se conservan los créditos incluidos en las publicaciones originales.

@@ -22,12 +22,12 @@ def write(path, text):
 def header(lang='en', alternate=None, current=''):
     es = lang == 'es'
     home = '/es/' if es else '/'
-    labels = ['Perfil', 'Investigación', 'CV', 'Paleociencia', 'Contacto'] if es else ['About', 'Research', 'CV', 'Paleociencia', 'Contact']
+    labels = ['Perfil', 'Investigación', 'CV', 'Paleociencia blog', 'Contacto'] if es else ['About', 'Research', 'CV', 'Paleociencia blog', 'Contact']
     hrefs = [home+'#about', home+'#research', '/es/cv.html' if es else '/cv.html', '/paleociencia/', home+'#contact']
     nav = ''.join(f'<a href="{h}"'+(' aria-current="page"' if t == current else '')+f'>{t}</a>' for h,t in zip(hrefs,labels))
     en_url = alternate if es and alternate else '/'
     es_url = alternate if not es and alternate else '/es/'
-    if es: es_url = '/es/cv.html' if current == 'CV' else ('/paleociencia/' if current == 'Paleociencia' else '/es/')
+    if es: es_url = '/es/cv.html' if current == 'CV' else ('/paleociencia/' if current == 'Paleociencia blog' else '/es/')
     elif current == 'CV': en_url='/cv.html'
     return f'''<a class="skip" href="#main">{'Saltar al contenido' if es else 'Skip to content'}</a>
 <header class="site-header"><div class="wrap nav-wrap">
@@ -49,10 +49,6 @@ def document(title, body, lang='en', path='/', description='', alternate=None, c
 <meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
 </head><body>{header(lang,alternate,current)}{body}{footer(lang)}</body></html>'''
 
-def rings():
-    paths = ''.join(f'<ellipse cx="200" cy="200" rx="{r}" ry="{round(r*.92)}" transform="rotate({r%17-8} 200 200)"/>' for r in range(55,196,10))
-    return f'<div class="rings" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.2">{paths}<path d="M200 25 205 145 M30 250 148 225 M250 230 365 310"/></svg><span class="rings-label">Natural archives.<br>Longer perspectives.</span></div>'
-
 ICONS = [
     '<circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="8"/><path d="M24 4v13m8 13 9 9"/>',
     '<path d="M2 14q5-8 11 0t12 0 12 0 10 0M2 25q5-8 11 0t12 0 12 0 10 0M2 36q5-8 11 0t12 0 12 0 10 0"/>',
@@ -63,12 +59,10 @@ def home(lang):
     research=''.join(f'<article class="research-item"><svg viewBox="0 0 48 48" aria-hidden="true">{icon}</svg><h3>{e(t)}</h3><p>{e(p)}</p><div class="research-paper"><a href="{e(paper["url"])}">{e(paper["title"])}</a><p>{e(paper["journal"])}</p></div></article>' for (t,p),icon,paper in zip(d['research'],ICONS,site['research_papers']))
     featured=[next(x for x in posts if x['slug']==slug) for slug in ['anillos-de-arboles-y-las-sequias-de-norteamerica','como-la-fiebre-del-oro-cambio-las-mareas-en-la-bahia-de-san-francisco']]
     links=''.join(f'<a class="teaser-link" href="/paleociencia/articulos/{x["slug"]}.html"><small>{"Artículo en español" if es else "Article in Spanish"} · {x["fecha"][:4]}</small>{e(x["titulo"])}</a>' for x in featured)
-    r=rings()
-    if es:r=r.replace('Natural archives.<br>Longer perspectives.','Archivos naturales.<br>Una mirada al pasado.')
     body=f'''<main id="main">
-<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">{e(d['role'])}</p><p class="hero-name">Jose L. Abella Gutiérrez</p><h1>{d['headline']}</h1><p class="intro">{e(d['intro'])}</p><div class="actions"><a class="button" href="#research">{'Mi investigación' if es else 'Explore my research'}</a><a class="button secondary" href="{cv}">{'Ver CV' if es else 'View CV'}</a></div></div>{r}</div></section>
+<section class="hero" id="about"><div class="wrap hero-grid"><div><p class="eyebrow">{"Perfil" if es else "About"}</p><h1>Jose L. Abella Gutiérrez</h1><p class="intro">{e(d["intro"])}</p><p>{e(d["personal"])}</p><div class="actions"><a class="button" href="#research">{'Mi investigación' if es else 'Explore my research'}</a><a class="button secondary" href="{cv}">{'Ver CV' if es else 'View CV'}</a></div></div><img class="portrait" src="/assets/profile.jpg" width="400" height="400" alt="Jose L. Abella Gutiérrez"></div></section>
+<section class="section" id="profile-details"><div class="wrap split"><div class="section-title"><h2>{e(d['about_title'])}</h2></div><div class="prose">{''.join('<p>'+e(p)+'</p>' for p in d['about'])}<figure class="field-photo"><img src="{site['field_photo']}" width="550" height="199" loading="lazy" alt="{'Jose junto a grandes árboles en la ribera de un río' if es else 'Jose beside large trees on a riverbank'}"><figcaption>{'Archivos naturales, del campo al laboratorio.' if es else 'Natural archives, from the field to the laboratory.'}</figcaption></figure></div></div></section>
 <figure class="landscape-wrap"><img class="landscape" src="{site['landscape']}" alt="{'Nubes de tormenta sobre un paisaje de mesetas y cañones' if es else 'Storm clouds over a landscape of mesas and canyons'}" width="963" height="275"><figcaption>{'Clima · Paisaje · Tiempo' if es else 'Climate · Landscape · Time'}</figcaption></figure>
-<section class="section" id="about"><div class="wrap split"><div class="section-title"><p class="eyebrow">{'Perfil' if es else 'About'}</p><h2>{e(d['about_title'])}</h2></div><div class="prose">{''.join('<p>'+e(p)+'</p>' for p in d['about'])}<figure class="field-photo"><img src="{site['field_photo']}" width="550" height="199" loading="lazy" alt="{'Jose junto a grandes árboles en la ribera de un río' if es else 'Jose beside large trees on a riverbank'}"><figcaption>{'Archivos naturales, del campo al laboratorio.' if es else 'Natural archives, from the field to the laboratory.'}</figcaption></figure><p class="personal">{e(d['personal'])}</p></div></div></section>
 <section class="section" id="research"><div class="wrap"><p class="eyebrow">{'Investigación' if es else 'Research'}</p><h2>{e(d['research_title'])}</h2><div class="research-grid">{research}</div><div class="actions"><a class="button secondary" href="{cv}">{'Ver CV completo' if es else 'View full CV'}</a></div></div></section>
 <section class="section archive-teaser"><div class="wrap split"><div><p class="eyebrow">Paleociencia · {'Archivo de divulgación' if es else 'Science communication archive'}</p><h2>{e(d['archive_title'])}</h2></div><div><p>{e(d['archive_intro'])}</p><a class="button" href="/paleociencia/">{'Explorar Paleociencia' if es else 'Explore Paleociencia (Spanish)'}</a><div class="archive-preview">{links}</div></div></div></section>
 <section class="section" id="contact"><div class="wrap split"><div><p class="eyebrow">{'Contacto' if es else 'Contact'}</p><h2>{e(d['contact_title'])}</h2></div><div><p>{e(d['contact_intro'])}</p><a class="contact-email" href="mailto:{e(site['email'])}">{e(site['email'])}</a><p style="margin-top:22px"><a class="text-link" href="{e(site['github'])}">{'Código y proyectos en GitHub' if es else 'Code & projects on GitHub'}</a></p></div></div></section></main>'''
@@ -88,7 +82,7 @@ def archive_index():
     body=f'''<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow">Archivo de divulgación · 2016–2017</p><h1>Paleociencia</h1><p>Un blog de ciencia para entender el funcionamiento del planeta y su relación con la historia de la humanidad.</p><p>Este archivo conserva los artículos originales. El blog ya no se actualiza, pero sus historias siguen abiertas a la curiosidad.</p></div></section>
 <section class="concept-section"><div class="wrap"><h2>Antes de viajar al pasado</h2><p>Una introducción a los archivos naturales, los indicadores y las técnicas que nos permiten reconstruir la historia del planeta.</p><ul class="concept-links">{cs}</ul></div></section>
 <div class="wrap"><div class="archive-tools"><label class="search-group" for="archive-search">Buscar en los artículos<input type="search" id="archive-search" placeholder="Árboles, océanos, historia…" autocomplete="off"></label><label for="archive-year">Año<select id="archive-year"><option value="">Todos los años</option><option value="2017">2017</option><option value="2016">2016</option></select></label></div><p id="result-count" class="result-count" aria-live="polite">{len(posts)} artículos</p><div class="archive-grid">{''.join(cards)}</div><p class="empty-results" id="empty-results" hidden>No hay artículos con esa búsqueda. Prueba otra palabra o selecciona todos los años.</p></div></main>'''
-    return document('Paleociencia — archivo de divulgación',body,'es','/paleociencia/',description='Archivo del blog Paleociencia: clima, archivos naturales e historia de la humanidad. Artículos en español de Jose L. Abella Gutiérrez.',current='Paleociencia')
+    return document('Paleociencia — archivo de divulgación',body,'es','/paleociencia/',description='Archivo del blog Paleociencia: clima, archivos naturales e historia de la humanidad. Artículos en español de Jose L. Abella Gutiérrez.',current='Paleociencia blog')
 
 def article(x):
     is_post=x['tipo']=='post';folder='articulos' if is_post else 'conceptos';path=f'/paleociencia/{folder}/{x["slug"]}.html'
@@ -98,18 +92,19 @@ def article(x):
     # Remove legacy empty wrappers and keep the original article wording and credits.
     for _ in range(4):content=re.sub(r'<(div|span|p)>\s*</\1>','',content)
     body=f'''<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow"><a href="/paleociencia/">Paleociencia</a> · {'Archivo' if is_post else 'Conceptos'}</p><h1>{e(x['titulo'])}</h1><p class="date">{date}</p></div></section><div class="article-wrap"><aside class="archive-note">{'Artículo original del archivo de Paleociencia (2016–2017). Se conserva su contenido y las referencias de aquella publicación.' if is_post else 'Contenido de divulgación conservado del sitio original de Paleociencia.'}</aside><article class="article-body">{content}</article><nav class="article-nav" aria-label="Navegación del archivo"><a href="/paleociencia/">Todos los artículos</a><a href="#main">Volver al inicio</a></nav></div></main>'''
-    return path,document(x['titulo'],body,'es',path,description=x['text'][:160],current='Paleociencia')
+    return path,document(x['titulo'],body,'es',path,description=x['text'][:160],current='Paleociencia blog')
 
 def cv(lang):
     es=lang=='es'
     content=(ROOT/'content/cv.html').read_text(encoding='utf-8')
-    headings=[('EDUCATION','education','Formación'),('APPOINTMENTS','appointments','Experiencia'),('PUBLICATIONS (* indicates students mentored)','publications','Publicaciones'),('RESEARCH FUNDING AND SCHOLARSHIPS','funding','Financiación y becas'),('RESEARCH TALKS AND PRESENTATIONS (2016 to present; * students mentored)','talks','Presentaciones')]
+    headings=[('EDUCATION','education','Formación'),('APPOINTMENTS','appointments','Experiencia'),('PUBLICATIONS (* indicates students mentored)','publications','Publicaciones'),('OTHER PUBLICATIONS AND REPORTS','reports','Otros trabajos e informes'),('RESEARCH FUNDING AND SCHOLARSHIPS','funding','Financiación y becas'),('RESEARCH TALKS AND PRESENTATIONS (2016 to present; * students mentored)','talks','Presentaciones')]
+    headings.extend([('TEACHING AND OUTREACH','teaching','Docencia y divulgación'),('ADDITIONAL TRAINING','training','Formación complementaria'),('EARLY EXPERIENCE','early','Experiencia previa'),('SKILLS AND LANGUAGES','skills','Competencias e idiomas')])
     for text,anchor,translation in headings:
         plain='<strong>'+text+'</strong>'
         split='<strong>'+text.replace(' (',' </strong><strong>(')+'</strong>'
         content=content.replace(plain,f'<h2 id="{anchor}">{e(text)}</h2>').replace(split,f'<h2 id="{anchor}">{e(text)}</h2>')
     sidebar=''.join(f'<a href="#{anchor}">{translation if es else text.split(" (")[0].capitalize()}</a>' for text,anchor,translation in headings)
-    body=f'''<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow">Curriculum vitae</p><h1>Jose L. Abella Gutiérrez</h1><p>{'Paleoecología · Paleoclima · Medio ambiente' if es else 'Paleoecology · Paleoclimate · Environment'}</p><p class="cv-note">{'CV en inglés · Octubre de 2026.' if es else 'English CV · October 2026.'}</p><button class="button secondary print-button" data-print>{'Imprimir / guardar PDF' if es else 'Print / save PDF'}</button><p class="print-only">{e(site['email'])} · {site['url']}</p></div></section><div class="wrap cv-layout"><nav class="cv-sidebar" aria-label="{'Secciones del CV' if es else 'CV sections'}">{sidebar}</nav><article class="cv-body" lang="en">{content}</article></div></main>'''
+    body=f'''<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow">Curriculum vitae</p><h1>Jose L. Abella Gutiérrez</h1><p>{'Paleoecología · Paleoclima · Medio ambiente' if es else 'Paleoecology · Paleoclimate · Environment'}</p><p class="cv-note">{'CV en inglés · Diciembre de 2026.' if es else 'English CV · December 2026.'}</p><button class="button secondary print-button" data-print>{'Imprimir / guardar PDF' if es else 'Print / save PDF'}</button> <a class="button secondary" href="https://orcid.org/0000-0002-0220-3798">ORCID</a><p class="print-only">{e(site['email'])} · {site['url']}</p></div></section><div class="wrap cv-layout"><nav class="cv-sidebar" aria-label="{'Secciones del CV' if es else 'CV sections'}">{sidebar}</nav><article class="cv-body" lang="en">{content}</article></div></main>'''
     return document('Curriculum vitae',body,lang,'/es/cv.html' if es else '/cv.html',alternate='/cv.html' if es else '/es/cv.html',current='CV')
 
 write('index.html',home('en'))
