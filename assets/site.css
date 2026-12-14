@@ -14,9 +14,9 @@
  body{font-size:1rem}
  .cv-body,.archive-card p,.research-item p{font-size:1rem}
  .research-paper p,.cv-sidebar,.navigation{font-size:.92rem}
- .hero{padding:clamp(1.4rem,3vw,2.4rem) 0 1.25rem}
+ .hero{padding:clamp(1.4rem,3vw,2.4rem) 0 clamp(2rem,4.5vw,3.25rem)}
  .hero h1{font-size:clamp(2rem,4.2vw,3rem)}
- .portrait{width:min(100%,340px);height:auto;border-radius:16%;clip-path:inset(1.2% round 16%);justify-self:center}
+ .portrait{width:min(100%,340px);height:auto;border-radius:50%;justify-self:center}
  #profile-details{padding-top:0;padding-bottom:2rem}
  .nav-wrap{flex-wrap:wrap}
 }

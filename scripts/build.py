@@ -46,7 +46,7 @@ def document(title, body, lang='en', path='/', description='', alternate=None, c
 <link rel="canonical" href="{site['url']}{path}">
 {f'<link rel="alternate" hreflang="{ "en" if lang=="es" else "es" }" href="{site["url"]}{alternate}">' if alternate else ''}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description or site[lang]['intro'])}"><meta property="og:type" content="website"><meta property="og:url" content="{site['url']}{path}"><meta property="og:image" content="{site['url']}{'/assets/profile.jpg' if path in ('/', '/es/') else site['landscape']}">
-<meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css{'?v=portrait-right' if path in ('/', '/es/') else ''}"><script defer src="/assets/site.js"></script>
+<meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css{'?v=portrait-circle' if path in ('/', '/es/') else ''}"><script defer src="/assets/site.js"></script>
 </head><body>{header(lang,alternate,current)}{body}{footer(lang)}</body></html>'''
 
 ICONS = [
