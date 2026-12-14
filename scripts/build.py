@@ -37,7 +37,7 @@ def header(lang='en', alternate=None, current=''):
 <span class="language" aria-label="{'Idioma' if es else 'Language'}"><a href="{en_url}" lang="en" hreflang="en" {'aria-current="true"' if not es else ''}>EN</a><span aria-hidden="true">/</span><a href="{es_url}" lang="es" hreflang="es" {'aria-current="true"' if es else ''}>ES</a></span></nav></div></header>'''
 
 def footer(lang='en'):
-    return f'''<footer class="site-footer"><div class="wrap footer-inner"><span>Jose L. Abella Gutiérrez · {'Paleoecología, clima y medio ambiente' if lang=='es' else 'Paleoecology, climate & environment'}</span><span><a href="mailto:{e(site['email'])}">Email</a><a href="{e(site['github'])}">GitHub</a></span></div></footer>'''
+    return f'''<footer class="site-footer"><div class="wrap footer-inner"><span>Jose L. Abella Gutiérrez · {'Paleoecología, clima y medio ambiente' if lang=='es' else 'Paleoecology, climate & environment'}</span><span><a href="mailto:{e(site['email'])}">Email</a></span></div></footer>'''
 
 def document(title, body, lang='en', path='/', description='', alternate=None, current=''):
     return f'''<!doctype html>
@@ -64,7 +64,7 @@ def home(lang):
 <section class="section" id="profile-details"><div class="wrap split"><div class="section-title"><h2>{e(d['about_title'])}</h2></div><div class="prose">{''.join('<p>'+e(p)+'</p>' for p in d['about'])}</div></div></section>
 <section class="section" id="research"><div class="wrap"><p class="eyebrow">{'Investigación' if es else 'Research'}</p><h2>{e(d['research_title'])}</h2><div class="research-grid">{research}</div><div class="actions"><a class="button secondary" href="{cv}">{'Ver CV completo' if es else 'View full CV'}</a></div></div></section>
 <section class="section archive-teaser"><div class="wrap split"><div><p class="eyebrow">Paleociencia · {'Archivo de divulgación' if es else 'Science communication archive'}</p><h2>{e(d['archive_title'])}</h2></div><div><p>{e(d['archive_intro'])}</p><a class="button" href="/paleociencia/">{'Explorar Paleociencia' if es else 'Explore Paleociencia (Spanish)'}</a><div class="archive-preview">{links}</div></div></div></section>
-<section class="section" id="contact"><div class="wrap split"><div><p class="eyebrow">{'Contacto' if es else 'Contact'}</p><h2>{e(d['contact_title'])}</h2></div><div><p>{e(d['contact_intro'])}</p><a class="contact-email" href="mailto:{e(site['email'])}">{e(site['email'])}</a><p style="margin-top:22px"><a class="text-link" href="{e(site['github'])}">{'Código y proyectos en GitHub' if es else 'Code & projects on GitHub'}</a></p></div></div></section></main>'''
+<section class="section" id="contact"><div class="wrap split"><div><p class="eyebrow">{'Contacto' if es else 'Contact'}</p><h2>{e(d['contact_title'])}</h2></div><div><p>{e(d['contact_intro'])}</p><a class="contact-email" href="mailto:{e(site['email'])}">{e(site['email'])}</a></div></div></section></main>'''
     return document('Paleoecology, climate & environment' if not es else 'Paleoecología, clima y medio ambiente',body,lang,'/es/' if es else '/',alternate='/' if es else '/es/')
 
 def date_es(value):
