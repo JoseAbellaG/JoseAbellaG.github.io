@@ -14,44 +14,44 @@
     "role": "Paleoecologist · Climate & environment",
     "headline": "Reading the past.<br>Understanding change.",
     "intro": "I’m a paleoecologist and independent consultant. I help teams use climate and water data to plan for drought and adapt to climate change.",
-    "about_title": "What can past droughts tell us?",
+    "about_title": "Understanding environmental change to make better decisions",
     "about": [
-      "Imagine planning a region’s water supply with just 50 years of measurements. What if the region has experienced droughts that lasted much longer than any in those records?",
-      "That’s where my work as a paleoecologist comes in. Tree rings let me trace rainfall and drought back centuries. I also study marine sediments, shells and cave formations to understand how oceans and ecosystems have changed over time.",
-      "As a consultant, I can help you choose the right data for your project, analyse trends and explain what the evidence tells us and how confident we can be."
+      "I combine paleoecology, oceanography and data analysis to understand how climate and ecosystems change and how we can better prepare for and adapt to the environmental challenges we face today and in the future.",
+      "I work with historical records, environmental data and natural archives such as tree rings, marine sediments and mollusk shells. Together, they help us look further back than instrumental measurements alone allow and reduce uncertainty in future projections.",
+      "Working across different spatial and temporal scales has taught me how to interpret the local effects of global and regional processes. I draw on that experience to assess risks and provide a scientific basis for planning and decision-making."
     ],
     "personal": "In my spare time, I enjoy woodworking and hiking.",
-    "research_title": "My research",
+    "research_title": "Different archives. Connected questions.",
     "research": [
-      ["Tree rings & hydroclimate", "I use tree rings to estimate past rainfall, river flows and the duration of droughts."],
-      ["Oceans & climate variability", "I study sediments from the seafloor to understand how changes in ocean temperature affect marine life."],
-      ["Water & environmental history", "I investigate how urban water infrastructure affects the quality of water in local streams."]
+      ["Tree rings & hydroclimate", "Reconstructing drought, precipitation and streamflow, and exploring how trees record environmental change."],
+      ["Oceans & climate variability", "Using marine sediments and geochemical proxies to study productivity, ocean conditions and climate variability across decades and centuries."],
+      ["Water & environmental history", "Bringing a longer-term perspective to water resources, cave records and the environmental effects of urban infrastructure."]
     ],
     "archive_title": "Science, stories and the history of our planet.",
     "archive_intro": "Paleociencia is my Spanish-language science communication archive. It connects the tools of paleoscience with climate, ecosystems and human history. The original articles from 2016–2017 remain here to explore.",
-    "contact_title": "Have a project in mind?",
-    "contact_intro": "If you need help analysing environmental data, developing a climate adaptation plan or pursuing a research question, email me about your project."
+    "contact_title": "Let’s talk science.",
+    "contact_intro": "For research collaborations, scientific enquiries or science communication, you can reach me by email."
   },
   "es": {
     "role": "Paleoecólogo · Clima y medio ambiente",
     "headline": "Leer el pasado.<br>Comprender el cambio.",
     "intro": "Soy paleoecólogo y consultor independiente. Ayudo a equipos técnicos a interpretar datos de clima y agua para prepararse ante las sequías y adaptarse al cambio climático.",
-    "about_title": "¿Qué nos cuentan las sequías del pasado?",
+    "about_title": "Comprender el cambio ambiental para tomar mejores decisiones",
     "about": [
-      "Imagina que tienes que planificar el abastecimiento de agua de una región y solo dispones de 50 años de mediciones. ¿Y si la región ya ha pasado por sequías mucho más largas que las de ese periodo?",
-      "Ahí entra mi trabajo como paleoecólogo. Los anillos de los árboles permiten reconstruir siglos de lluvias y sequías. También estudio sedimentos marinos, conchas y formaciones de cuevas para entender cómo han cambiado los océanos y los ecosistemas.",
-      "Como consultor, puedo ayudarte a evaluar qué datos son útiles para tu proyecto, analizar tendencias y explicar qué conclusiones se pueden sacar y con qué grado de confianza."
+      "Mi trabajo combina la paleoecología, la oceanografía y el análisis de datos para entender cómo cambian el clima y los ecosistemas, y cómo podemos prepararnos y adaptarnos mejor a los retos ambientales presentes y futuros.",
+      "Trabajo con registros históricos, datos ambientales y archivos naturales, como anillos de árboles, sedimentos marinos y conchas de moluscos, que permiten ampliar nuestra perspectiva más allá de las observaciones instrumentales y reducir la incertidumbre en las proyecciones futuras.",
+      "Mi experiencia trabajando a distintas escalas espaciales y temporales me permite interpretar cómo los procesos globales y regionales se manifiestan a nivel local, evaluar riesgos y aportar una base científica para la planificación y la toma de decisiones."
     ],
     "personal": "En mi tiempo libre disfruto de la carpintería y el senderismo.",
-    "research_title": "Mi investigación",
+    "research_title": "Distintos archivos. Preguntas conectadas.",
     "research": [
-      ["Anillos de árboles e hidroclima", "Estudio los anillos de los árboles para saber cuánto llovió, cuánta agua llevaban los ríos y cuánto duraron las sequías."],
-      ["Océanos y variabilidad climática", "Analizo sedimentos del fondo marino para entender cómo los cambios en la temperatura del océano afectan a la vida marina."],
-      ["Agua e historia ambiental", "Estudio cómo afectan las infraestructuras urbanas a la calidad del agua de los arroyos."]
+      ["Anillos de árboles e hidroclima", "Reconstrucción de sequías, precipitación y caudales, y estudio de cómo los árboles registran los cambios ambientales."],
+      ["Océanos y variabilidad climática", "Sedimentos marinos e indicadores geoquímicos para estudiar productividad, condiciones oceánicas y variabilidad climática a escala de décadas y siglos."],
+      ["Agua e historia ambiental", "Una perspectiva temporal sobre los recursos hídricos, los registros de cuevas y los efectos ambientales de las infraestructuras urbanas."]
     ],
     "archive_title": "Ciencia, historias y el pasado de nuestro planeta.",
     "archive_intro": "Paleociencia es mi archivo de divulgación científica en español. Conecta las herramientas de la paleociencia con el clima, los ecosistemas y la historia humana. Aquí puedes seguir explorando los artículos originales de 2016–2017.",
-    "contact_title": "¿Tienes un proyecto en mente?",
-    "contact_intro": "Si buscas apoyo para analizar datos ambientales, preparar un plan de adaptación al cambio climático o colaborar en una investigación, escríbeme y cuéntame qué necesitas."
+    "contact_title": "Hablemos de ciencia.",
+    "contact_intro": "Puedes escribirme para colaboraciones de investigación, consultas científicas o actividades de divulgación."
   }
 }
