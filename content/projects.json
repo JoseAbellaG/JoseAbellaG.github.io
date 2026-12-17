@@ -1,0 +1,242 @@
+[
+  {
+    "year": "2025",
+    "org": "Edwards Aquifer Authority",
+    "icon": "water",
+    "active": true,
+    "es": [
+      "Acuífero Edwards",
+      "¿Cuánta agua estará disponible en el futuro?",
+      "El acuífero Edwards abastece a más de dos millones de personas en San Antonio y sus alrededores. Utilizamos los anillos de los árboles para reconstruir siglos de variabilidad hidrológica y comprender cómo el clima condiciona su recarga."
+    ],
+    "en": [
+      "Edwards Aquifer",
+      "How much water will be available in the future?",
+      "More than two million people in and around San Antonio rely on the Edwards Aquifer. We use tree rings to reconstruct centuries of streamflow and understand how climate affects groundwater recharge."
+    ]
+  },
+  {
+    "year": "2025",
+    "org": "National Science Foundation",
+    "icon": "flood",
+    "active": true,
+    "es": [
+      "RAPID",
+      "¿Hasta qué punto son excepcionales las inundaciones extremas?",
+      "Las inundaciones de julio de 2025 en el río Guadalupe, Texas, ofrecen una oportunidad para investigar la historia de estos fenómenos. Estudiamos los anillos de crecimiento de los cipreses afectados para identificar inundaciones pasadas y comprender mejor su frecuencia y magnitud."
+    ],
+    "en": [
+      "RAPID",
+      "How unusual are extreme floods?",
+      "The July 2025 floods on the Guadalupe River in Texas left a record in the trees along its banks. We study growth rings from affected bald cypress trees to identify past floods and better understand their frequency and magnitude."
+    ]
+  },
+  {
+    "year": "2023",
+    "org": "National Science Foundation",
+    "icon": "sun",
+    "active": true,
+    "es": [
+      "Gradientes de aridez",
+      "¿Cómo afecta el cambio global al clima de tu región?",
+      "El cambio climático no afecta por igual a todas las regiones. Combinamos registros paleoclimáticos y modelos climáticos para entender cómo los grandes cambios del pasado modificaron la distribución de las zonas áridas y húmedas del centro-sur de Estados Unidos."
+    ],
+    "en": [
+      "Aridity Gradients",
+      "How does global change affect your region’s climate?",
+      "Climate change affects regions differently. We combine records of past climates with climate models to study how abrupt changes shifted the boundaries between dry and humid regions in the south-central United States."
+    ]
+  },
+  {
+    "year": "2024",
+    "org": "Jackson School of Geosciences",
+    "icon": "camera",
+    "active": false,
+    "es": [
+      "Fotomosaicos de alta resolución",
+      "",
+      "Sistema para combinar fotografías detalladas de muestras geológicas en una sola imagen de alta resolución."
+    ],
+    "en": [
+      "High-resolution photomosaics",
+      "",
+      "An imaging system that combines detailed photographs of geological samples into one high-resolution mosaic."
+    ]
+  },
+  {
+    "year": "2022",
+    "org": "National Science Foundation",
+    "icon": "water",
+    "active": false,
+    "es": [
+      "Agua e infraestructura urbana",
+      "",
+      "Estudio de cómo las fugas en las redes municipales alteran los caudales y la calidad del agua en los arroyos urbanos."
+    ],
+    "en": [
+      "Urban watersheds",
+      "",
+      "Exploring how leaks in municipal infrastructure affect streamflow and water quality in urban watersheds."
+    ]
+  },
+  {
+    "year": "2018–2020",
+    "org": "CIGoM · CICESE",
+    "icon": "waves",
+    "active": false,
+    "es": [
+      "Sedimentos del golfo de México",
+      "",
+      "Análisis de núcleos de sedimentos y datos de isótopos estables para caracterizar las condiciones ambientales del golfo."
+    ],
+    "en": [
+      "Gulf of Mexico sediments",
+      "",
+      "Sediment core analysis and stable isotope data to characterize environmental conditions in the Gulf of Mexico."
+    ]
+  },
+  {
+    "year": "2017",
+    "org": "CAZMEX",
+    "icon": "sun",
+    "active": false,
+    "es": [
+      "El monzón de Norteamérica",
+      "",
+      "Estudio de la relación entre el monzón y las condiciones del golfo de California a lo largo de varias décadas."
+    ],
+    "en": [
+      "North American monsoon",
+      "",
+      "Exploring links between the monsoon and changes in the Gulf of California over decades."
+    ]
+  },
+  {
+    "year": "2011–2017",
+    "org": "CICESE · CONACyT",
+    "icon": "waves",
+    "active": false,
+    "es": [
+      "La corriente de California",
+      "",
+      "Reconstrucción de la productividad marina en el sur de la corriente de California durante los últimos dos milenios."
+    ],
+    "en": [
+      "California Current",
+      "",
+      "Reconstructing marine productivity in the southern California Current over the past two millennia."
+    ]
+  },
+  {
+    "year": "2008",
+    "org": "CONACyT",
+    "icon": "grass",
+    "active": false,
+    "es": [
+      "Gansos y gradientes de nutrientes",
+      "",
+      "Estudio del efecto del pastoreo de los gansos sobre las praderas marinas en distintas condiciones de disponibilidad de nutrientes."
+    ],
+    "en": [
+      "Brant and nutrient gradients",
+      "",
+      "Studying how grazing by brant affects eelgrass beds along a natural nutrient gradient."
+    ]
+  },
+  {
+    "year": "2007",
+    "org": "UC MEXUS",
+    "icon": "grass",
+    "active": false,
+    "es": [
+      "Praderas de San Quintín",
+      "",
+      "Efectos de la alimentación de los gansos sobre las comunidades de las praderas marinas de la bahía de San Quintín."
+    ],
+    "en": [
+      "San Quintín eelgrass beds",
+      "",
+      "Investigating how feeding by brant affects eelgrass communities in San Quintín Bay."
+    ]
+  },
+  {
+    "year": "2007",
+    "org": "ICCM · ULPG",
+    "icon": "grass",
+    "active": false,
+    "es": [
+      "Praderas marinas de Canarias",
+      "",
+      "Trabajo de campo para el atlas de distribución de las praderas marinas de Canarias."
+    ],
+    "en": [
+      "Canary Islands seagrass",
+      "",
+      "Fieldwork for an atlas mapping seagrass beds across the Canary Islands."
+    ]
+  },
+  {
+    "year": "2004",
+    "org": "LIFE",
+    "icon": "grass",
+    "active": false,
+    "es": [
+      "Flora invasora en Baleares",
+      "",
+      "Coordinación de campo para la erradicación de Carpobrotus edulis en las islas Baleares."
+    ],
+    "en": [
+      "Invasive plants in the Balearic Islands",
+      "",
+      "Field coordination for the eradication of Carpobrotus edulis in the Balearic Islands."
+    ]
+  },
+  {
+    "year": "2003",
+    "org": "Govern Balear",
+    "icon": "fish",
+    "active": false,
+    "es": [
+      "La pesca con moixonera",
+      "",
+      "Evaluación del impacto de la moixonera, una red de pesca tradicional de las islas Baleares."
+    ],
+    "en": [
+      "Traditional moixonera fishing",
+      "",
+      "Assessing the impact of the moixonera, a traditional fishing net used in the Balearic Islands."
+    ]
+  },
+  {
+    "year": "2002",
+    "org": "Institut Menorquí d’Estudis",
+    "icon": "fish",
+    "active": false,
+    "es": [
+      "Peces aguja en las praderas marinas",
+      "",
+      "Estudio de la biología y las poblaciones de Syngnathus abaster en praderas de Cymodocea nodosa."
+    ],
+    "en": [
+      "Pipefish in seagrass beds",
+      "",
+      "Studying the biology and populations of Syngnathus abaster in Cymodocea nodosa meadows."
+    ]
+  },
+  {
+    "year": "2001",
+    "org": "Govern Balear",
+    "icon": "fish",
+    "active": false,
+    "es": [
+      "Camarones de la bahía de Fornells",
+      "",
+      "Estudio de cuatro especies de camarones del género Palaemon y su importancia para la pesca recreativa."
+    ],
+    "en": [
+      "Shrimp in Fornells Bay",
+      "",
+      "Assessing the biology of four Palaemon shrimp species and their value for recreational fishing."
+    ]
+  }
+]

@@ -36,3 +36,23 @@ if (search && year) {
   search.addEventListener('input', update);
   year.addEventListener('change', update);
 }
+
+const projectSearch = document.querySelector('#project-search');
+if (projectSearch) {
+  projectSearch.hidden = false;
+  const es = document.documentElement.lang === 'es';
+  projectSearch.querySelector('input').addEventListener('input', event => {
+    const query = normalize(event.target.value.trim());
+    let count = 0;
+    for (const card of document.querySelectorAll('.project')) {
+      card.hidden = !query.split(/\s+/).every(word => normalize(card.textContent).includes(word));
+      if (!card.hidden) count++;
+    }
+    for (const section of document.querySelectorAll('#projects, #past')) {
+      section.hidden = !section.querySelector('.project:not([hidden])');
+      document.querySelector('.page-head a[href="#' + section.id + '"]').hidden = section.hidden;
+    }
+    document.querySelector('#project-status').textContent = query
+      ? count + ' ' + (es ? 'proyecto' : 'project') + (count === 1 ? '' : 's') : '';
+  });
+}

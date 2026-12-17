@@ -22,12 +22,13 @@ def write(path, text):
 def header(lang='en', alternate=None, current=''):
     es = lang == 'es'
     home = '/es/' if es else '/'
-    labels = ['Perfil', 'Investigación', 'CV', 'Paleociencia blog', 'Contacto'] if es else ['About', 'Research', 'CV', 'Paleociencia blog', 'Contact']
-    hrefs = [home+'#about', home+'#research', '/es/cv.html' if es else '/cv.html', '/paleociencia/', home+'#contact']
+    labels = ['Perfil', 'Proyectos', 'Investigación', 'CV', 'Paleociencia blog', 'Contacto'] if es else ['About', 'Projects', 'Research', 'CV', 'Paleociencia blog', 'Contact']
+    hrefs = [home+'#about', '/es/proyectos/' if es else '/projects/', home+'#research', '/es/cv.html' if es else '/cv.html', '/paleociencia/', home+'#contact']
     nav = ''.join(f'<a href="{h}"'+(' aria-current="page"' if t == current else '')+f'>{t}</a>' for h,t in zip(hrefs,labels))
     en_url = alternate if es and alternate else '/'
     es_url = alternate if not es and alternate else '/es/'
-    if es: es_url = '/es/cv.html' if current == 'CV' else ('/paleociencia/' if current == 'Paleociencia blog' else '/es/')
+    if current in ('Projects','Proyectos'): en_url,es_url='/projects/','/es/proyectos/'
+    elif es: es_url = '/es/cv.html' if current == 'CV' else ('/paleociencia/' if current == 'Paleociencia blog' else '/es/')
     elif current == 'CV': en_url='/cv.html'
     return f'''<a class="skip" href="#main">{'Saltar al contenido' if es else 'Skip to content'}</a>
 <header class="site-header"><div class="wrap nav-wrap">
@@ -46,7 +47,7 @@ def document(title, body, lang='en', path='/', description='', alternate=None, c
 <link rel="canonical" href="{site['url']}{path}">
 {f'<link rel="alternate" hreflang="{ "en" if lang=="es" else "es" }" href="{site["url"]}{alternate}">' if alternate else ''}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description or site[lang]['intro'])}"><meta property="og:type" content="website"><meta property="og:url" content="{site['url']}{path}"><meta property="og:image" content="{site['url']}{'/assets/profile.jpg' if path in ('/', '/es/') else site['landscape']}">
-<meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css{'?v=portrait-circle' if path in ('/', '/es/') else ''}"><script defer src="/assets/site.js"></script>
+<meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=projects1"><script defer src="/assets/site.js?v=projects1"></script>
 </head><body>{header(lang,alternate,current)}{body}{footer(lang)}</body></html>'''
 
 ICONS = [
@@ -54,6 +55,49 @@ ICONS = [
     '<path d="M2 14q5-8 11 0t12 0 12 0 10 0M2 25q5-8 11 0t12 0 12 0 10 0M2 36q5-8 11 0t12 0 12 0 10 0"/>',
     '<path d="M24 4S9 23 9 31a15 15 0 0 0 30 0C39 23 24 4 24 4Z M16 32q0 8 8 8"/>'
 ]
+projects = json.loads((ROOT/'content/projects.json').read_text(encoding='utf-8-sig'))
+symbols = {
+ 'water':'M24 3Q9 21 9 29a15 15 0 0 0 30 0Q39 21 24 3ZM16 29q0 8 8 8',
+ 'flood':'M24 3 12 18h6L8 30h32L30 18h6ZM24 30v7M3 37q5-4 10 0t10 0t10 0t12 0M3 44q5-4 10 0t10 0t10 0t12 0',
+ 'sun':'M4 31h40M12 30a12 12 0 0 1 24 0M24 12V4M10 17l-5-5M38 17l5-5M8 37h21m5 0h6M16 43h19',
+ 'waves':'M3 14q5-7 10 0t10 0t10 0t12 0M3 24q5-7 10 0t10 0t10 0t12 0M3 34q5-7 10 0t10 0t10 0t12 0',
+ 'camera':'M4 14h10l4-6h12l4 6h10v26H4ZM34 26a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ 'grass':'M4 43h40M24 43Q9 25 6 13Q21 19 24 43ZM24 43Q17 15 30 4Q32 24 24 43ZM24 43Q28 23 43 18Q38 35 24 43Z',
+ 'fish':'M4 24Q22 4 36 24Q22 44 4 24ZM36 24l9-10v20ZM15 22h2M23 13l6-6 2 11'
+}
+
+def project_section(lang,active=True,preview=False):
+    es=lang=='es'
+    label=('Proyectos activos' if es else 'Current projects') if active else ('Proyectos anteriores' if es else 'Past projects')
+    cards=[]
+    for item in projects:
+        if item['active']!=active:continue
+        name,question,summary=item[lang]
+        icon=symbols[item['icon']]
+        prompt=f'<p class="prompt">{e(question)}</p>' if question else ''
+        cards.append(f'''<article class="research-item project">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="{icon}"/></svg>
+<h3>{e(name)}</h3>{prompt}<p>{e(summary)}</p>
+<div class="research-paper"><p>{e(item['org'])} · {e(item['year'])}</p></div></article>''')
+    action=''
+    if preview:
+        href='/es/proyectos/' if es else '/projects/'
+        action=f'<div class="actions"><a class="button secondary" href="{href}">{"Ver todos los proyectos" if es else "View all projects"} →</a></div>'
+    anchor='projects' if active else 'past'
+    return f'<section class="section" id="{anchor}"><div class="wrap"><h2>{label}</h2><div class="research-grid">{"".join(cards)}</div>{action}</div></section>'
+
+def projects_page(lang):
+    es=lang=='es'
+    title='Proyectos' if es else 'Projects'
+    path,other=('/es/proyectos/','/projects/') if es else ('/projects/','/es/proyectos/')
+    links=('Activos','Anteriores') if es else ('Current','Past')
+    body=f'''<main id="main"><section class="page-head"><div class="wrap"><h1>{title}</h1>
+<div class="actions"><a class="button secondary" href="#projects">{links[0]}</a><a class="button secondary" href="#past">{links[1]}</a></div>
+<div class="archive-tools" id="project-search" hidden><label class="search-group">{"Buscar proyectos" if es else "Search projects"}<input type="search" placeholder="{'Tema, institución o año' if es else 'Topic, institution or year'}"></label></div>
+<p role="status" id="project-status"></p></div></section>
+{project_section(lang)}{project_section(lang,False)}</main>'''
+    return document(title,body,lang,path,alternate=other,current=title)
+
 def home(lang):
     es=lang=='es'; d=site[lang];cv='/es/cv.html' if es else '/cv.html'
     research=''.join(f'<article class="research-item"><svg viewBox="0 0 48 48" aria-hidden="true">{icon}</svg><h3>{e(t)}</h3><p>{e(p)}</p><div class="research-paper"><a href="{e(paper["url"])}">{e(paper["title"])}</a><p>{e(paper["journal"])}</p></div></article>' for (t,p),icon,paper in zip(d['research'],ICONS,site['research_papers']))
@@ -62,6 +106,7 @@ def home(lang):
     body=f'''<main id="main">
 <section class="hero" id="about"><div class="wrap hero-grid"><div><p class="eyebrow">{"Perfil" if es else "About"}</p><h1>Jose L. Abella Gutiérrez</h1><p class="intro">{e(d["intro"])} {e(d["personal"])}</p><div class="actions"><a class="button" href="#research">{'Mi investigación' if es else 'Explore my research'}</a><a class="button secondary" href="{cv}">{'Ver CV' if es else 'View CV'}</a></div></div><img class="portrait" src="/assets/profile.jpg" width="400" height="400" alt="Jose L. Abella Gutiérrez"></div></section>
 <section class="section" id="profile-details"><div class="wrap split"><div class="section-title"><h2>{e(d['about_title'])}</h2></div><div class="prose">{''.join('<p>'+e(p)+'</p>' for p in d['about'])}</div></div></section>
+{project_section(lang,preview=True)}
 <section class="section" id="research"><div class="wrap"><p class="eyebrow">{'Investigación' if es else 'Research'}</p><h2>{e(d['research_title'])}</h2><div class="research-grid">{research}</div><div class="actions"><a class="button secondary" href="{cv}">{'Ver CV completo' if es else 'View full CV'}</a></div></div></section>
 <section class="section archive-teaser"><div class="wrap split"><div><p class="eyebrow">Paleociencia · {'Archivo de divulgación' if es else 'Science communication archive'}</p><h2>{e(d['archive_title'])}</h2></div><div><p>{e(d['archive_intro'])}</p><a class="button" href="/paleociencia/">{'Explorar Paleociencia' if es else 'Explore Paleociencia (Spanish)'}</a><div class="archive-preview">{links}</div></div></div></section>
 <section class="section" id="contact"><div class="wrap split"><div><p class="eyebrow">{'Contacto' if es else 'Contact'}</p><h2>{e(d['contact_title'])}</h2></div><div><p>{e(d['contact_intro'])}</p><a class="contact-email" href="mailto:{e(site['email'])}">{e(site['email'])}</a></div></div></section></main>'''
@@ -106,6 +151,8 @@ def cv(lang):
     body=f'''<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow">Curriculum vitae</p><h1>Jose L. Abella Gutiérrez</h1><p>{'Paleoecología · Paleoclima · Medio ambiente' if es else 'Paleoecology · Paleoclimate · Environment'}</p><p class="cv-note">{'CV en inglés · Diciembre de 2026.' if es else 'English CV · December 2026.'}</p><button class="button secondary print-button" data-print>{'Imprimir / guardar PDF' if es else 'Print / save PDF'}</button> <a class="button secondary" href="https://orcid.org/0000-0002-0220-3798">ORCID</a><p class="print-only">{e(site['email'])} · {site['url']}</p></div></section><div class="wrap cv-layout"><nav class="cv-sidebar" aria-label="{'Secciones del CV' if es else 'CV sections'}">{sidebar}</nav><article class="cv-body" lang="en">{content}</article></div></main>'''
     return document('Curriculum vitae',body,lang,'/es/cv.html' if es else '/cv.html',alternate='/cv.html' if es else '/es/cv.html',current='CV')
 
+write('projects/index.html',projects_page('en'))
+write('es/proyectos/index.html',projects_page('es'))
 write('index.html',home('en'))
 write('es/index.html',home('es'))
 write('cv.html',cv('en'))
