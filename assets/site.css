@@ -31,16 +31,14 @@
 
 #projects{background:var(--wash)}
 .project{display:flex;flex-direction:column;min-width:0}
-.project .prompt{font:1.28rem/1.35 var(--serif);color:var(--green);margin:0 0 1rem}
+.project .prompt{font:1.28rem/1.35 var(--serif);color:var(--green);margin:0 0 .5rem}
 .project .research-paper{margin-top:auto}
 .project .research-paper p{margin:0}
 @media(min-width:761px) and (max-width:1120px){
  .nav-wrap{justify-content:center;gap:8px;padding-block:12px}
  .navigation{gap:15px;font-size:.84rem}
 }
-@media(min-width:1001px){
- .project .prompt{min-height:5.2em}
-}
+
 @media(max-width:760px){.project{padding-bottom:1.4rem}}
 
 .page-head .button[hidden],.project[hidden],#project-search[hidden]{display:none}
