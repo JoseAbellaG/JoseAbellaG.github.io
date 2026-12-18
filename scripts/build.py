@@ -74,9 +74,12 @@ def project_section(lang,active=True,preview=False):
         if item['active']!=active:continue
         name,question,summary=item[lang]
         icon=symbols[item['icon']]
+        visual=f'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="{icon}"/></svg>'
+        if preview and item.get('photo'):
+            visual=f'<img src="/assets/{item["photo"]}" alt="" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:20px">'
         prompt=f'<p class="prompt">{e(question)}</p>' if question else ''
         cards.append(f'''<article class="research-item project">
-<svg viewBox="0 0 48 48" aria-hidden="true"><path d="{icon}"/></svg>
+{visual}
 <h3>{e(name)}</h3>{prompt}<p>{e(summary)}</p>
 <div class="research-paper"><p>{e(item['org'])} · {e(item['year'])}</p></div></article>''')
     action=''

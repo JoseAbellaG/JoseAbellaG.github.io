@@ -3,6 +3,7 @@
     "year": "2025",
     "org": "Edwards Aquifer Authority",
     "icon": "water",
+    "photo": "edwards.webp",
     "active": true,
     "es": [
       "Acuífero Edwards",
@@ -19,14 +20,15 @@
     "year": "2025",
     "org": "National Science Foundation",
     "icon": "flood",
+    "photo": "guadalupe.webp",
     "active": true,
     "es": [
-      "RAPID",
+      "Guadalupe floods",
       "¿Hasta qué punto son excepcionales las inundaciones extremas?",
       "Las inundaciones de julio de 2025 en el río Guadalupe, Texas, ofrecen una oportunidad para investigar la historia de estos fenómenos. Estudiamos los anillos de crecimiento de los cipreses afectados para identificar inundaciones pasadas y comprender mejor su frecuencia y magnitud."
     ],
     "en": [
-      "RAPID",
+      "Guadalupe floods",
       "How unusual are extreme floods?",
       "The July 2025 floods on the Guadalupe River in Texas left a record in the trees along its banks. We study growth rings from affected bald cypress trees to identify past floods and better understand their frequency and magnitude."
     ]
@@ -35,11 +37,12 @@
     "year": "2023",
     "org": "National Science Foundation",
     "icon": "sun",
+    "photo": "aridity.webp",
     "active": true,
     "es": [
       "Gradientes de aridez",
       "¿Cómo afecta el cambio global al clima de tu región?",
-      "El cambio climático no afecta por igual a todas las regiones. Combinamos registros paleoclimáticos y modelos climáticos para entender cómo los grandes cambios del pasado modificaron la distribución de las zonas áridas y húmedas del centro-sur de Estados Unidos."
+      "El cambio climático no afecta por igual a todas las regiones. Combinamos registros paleoclimáticos (espeleotemas) y modelos climáticos para entender cómo los grandes cambios del pasado modificaron la distribución de las zonas áridas y húmedas del centro-sur de Estados Unidos."
     ],
     "en": [
       "Aridity Gradients",
