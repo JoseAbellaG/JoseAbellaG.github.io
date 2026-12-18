@@ -23,11 +23,12 @@ def header(lang='en', alternate=None, current=''):
     es = lang == 'es'
     home = '/es/' if es else '/'
     labels = ['Perfil', 'Proyectos', 'Investigación', 'CV', 'Paleociencia blog', 'Contacto'] if es else ['About', 'Projects', 'Research', 'CV', 'Paleociencia blog', 'Contact']
-    hrefs = [home+'#about', '/es/proyectos/' if es else '/projects/', home+'#research', '/es/cv.html' if es else '/cv.html', '/paleociencia/', home+'#contact']
+    hrefs = [home+'#about', '/es/proyectos/' if es else '/projects/', RESEARCH[lang], '/es/cv.html' if es else '/cv.html', '/paleociencia/', home+'#contact']
     nav = ''.join(f'<a href="{h}"'+(' aria-current="page"' if t == current else '')+f'>{t}</a>' for h,t in zip(hrefs,labels))
     en_url = alternate if es and alternate else '/'
     es_url = alternate if not es and alternate else '/es/'
     if current in ('Projects','Proyectos'): en_url,es_url='/projects/','/es/proyectos/'
+    elif current in ('Research','Investigación'): en_url,es_url=RESEARCH['en'],RESEARCH['es']
     elif es: es_url = '/es/cv.html' if current == 'CV' else ('/paleociencia/' if current == 'Paleociencia blog' else '/es/')
     elif current == 'CV': en_url='/cv.html'
     return f'''<a class="skip" href="#main">{'Saltar al contenido' if es else 'Skip to content'}</a>
@@ -47,14 +48,47 @@ def document(title, body, lang='en', path='/', description='', alternate=None, c
 <link rel="canonical" href="{site['url']}{path}">
 {f'<link rel="alternate" hreflang="{ "en" if lang=="es" else "es" }" href="{site["url"]}{alternate}">' if alternate else ''}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description or site[lang]['intro'])}"><meta property="og:type" content="website"><meta property="og:url" content="{site['url']}{path}"><meta property="og:image" content="{site['url']}{'/assets/profile.jpg' if path in ('/', '/es/') else site['landscape']}">
-<meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=projects{2 if path in ("/", "/es/", "/projects/", "/es/proyectos/") else 1}"><script defer src="/assets/site.js?v=projects1"></script>
+<meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=research1"><script defer src="/assets/site.js?v=projects1"></script>
 </head><body>{header(lang,alternate,current)}{body}{footer(lang)}</body></html>'''
 
-ICONS = [
-    '<circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="8"/><path d="M24 4v13m8 13 9 9"/>',
-    '<path d="M2 14q5-8 11 0t12 0 12 0 10 0M2 25q5-8 11 0t12 0 12 0 10 0M2 36q5-8 11 0t12 0 12 0 10 0"/>',
-    '<path d="M24 4S9 23 9 31a15 15 0 0 0 30 0C39 23 24 4 24 4Z M16 32q0 8 8 8"/>'
+
+RESEARCH={'en':'/research/', 'es':'/es/investigacion/'}
+studies=json.loads((ROOT/'content/research.json').read_text(encoding='utf8'))
+figures=[
+    ('chiricahua', '4', 'Drought in the Chiricahua Mountains and ocean oscillations', 'Sequías en las montañas Chiricahua y oscilaciones oceánicas'),
+    ('california', '1', 'Spring and fall sea surface temperatures off Baja California', 'Temperatura superficial del mar en primavera y otoño frente a Baja California'),
+    ('streamwater', '4B', 'Municipal water, strontium ratios and urban growth', 'Agua municipal, isótopos de estroncio y crecimiento urbano')
 ]
+
+def figure(i,lang):
+    name,num,en,es=figures[i]
+    url=f'/assets/{name}.png'
+    label=('Figura ' if lang=='es' else 'Figure ')+num
+    return f'<a class="study-figure" href="{url}"><img loading="lazy" src="{url}" alt="{e(es if lang=="es" else en)}"><span>{label}</span></a>'
+
+def research_page(lang):
+    es=lang=='es'
+    title='Investigación' if es else 'Research'
+    topics=[r[0] for r in site[lang]['research']]+['Ecología marina de Menorca' if es else 'Marine ecology of Menorca']
+    links=[]
+    sections=[]
+    for i,slug in enumerate(['trees','oceans','water','menorca']):
+        links.append(f'<a href="#{slug}">{e(topics[i])}</a>')
+        rows=[]
+        for study in studies:
+            if study['topic']!=i: continue
+            paper=site['research_papers'][study['paper']] if 'paper' in study else study
+            url=paper.get('url') or ('https://doi.org/'+paper['doi'] if paper.get('doi') else '')
+            name=e(paper['title'])
+            if url: name=f'<a href="{e(url)}">{name}</a>'
+            visual=figure(i,lang) if 'paper' in study else ''
+            rows.append(f'<article class="study"><div><p class="eyebrow">{study["year"]} · {e(study["author"])}</p><h3>{name}</h3><p>{e(study[lang])}</p></div>{visual}</article>')
+        sections.append(f'<section class="section" id="{slug}"><div class="wrap"><h2>{e(topics[i])}</h2>{"".join(rows)}</div></section>')
+    cv='/es/cv.html' if es else '/cv.html'
+    label='Ver CV completo' if es else 'View full CV'
+    body=f'<main id="main"><div class="page-head"><div class="wrap"><h1>{title}</h1><div class="actions topics">{"".join(links)}</div></div></div>{"".join(sections)}<div class="wrap"><a class="button secondary" href="{cv}">{label}</a></div></main>'
+    return document(title,body,lang,RESEARCH[lang],alternate=RESEARCH['en' if es else 'es'],current=title)
+
 projects = json.loads((ROOT/'content/projects.json').read_text(encoding='utf-8-sig'))
 symbols = {
  'water':'M24 3Q9 21 9 29a15 15 0 0 0 30 0Q39 21 24 3ZM16 29q0 8 8 8',
@@ -104,14 +138,14 @@ def projects_page(lang):
 
 def home(lang):
     es=lang=='es'; d=site[lang];cv='/es/cv.html' if es else '/cv.html'
-    research=''.join(f'<article class="research-item"><svg viewBox="0 0 48 48" aria-hidden="true">{icon}</svg><h3>{e(t)}</h3><p>{e(p)}</p><div class="research-paper"><a href="{e(paper["url"])}">{e(paper["title"])}</a><p>{e(paper["journal"])}</p></div></article>' for (t,p),icon,paper in zip(d['research'],ICONS,site['research_papers']))
+    research=''.join(f'<article class="research-item">{figure(i,lang)}<h3>{e(t)}</h3><p>{e(p)}</p><div class="research-paper"><a href="{e(paper["url"])}">{e(paper["title"])}</a><p>{e(paper["journal"])}</p></div></article>' for i,((t,p),paper) in enumerate(zip(d['research'],site['research_papers'])))
     featured=[next(x for x in posts if x['slug']==slug) for slug in ['anillos-de-arboles-y-las-sequias-de-norteamerica','como-la-fiebre-del-oro-cambio-las-mareas-en-la-bahia-de-san-francisco']]
     links=''.join(f'<a class="teaser-link" href="/paleociencia/articulos/{x["slug"]}.html"><small>{"Artículo en español" if es else "Article in Spanish"} · {x["fecha"][:4]}</small>{e(x["titulo"])}</a>' for x in featured)
     body=f'''<main id="main">
-<section class="hero" id="about"><div class="wrap hero-grid"><div><p class="eyebrow">{"Perfil" if es else "About"}</p><h1>Jose L. Abella Gutiérrez</h1><p class="intro">{e(d["intro"])} {e(d["personal"])}</p><div class="actions"><a class="button" href="#research">{'Mi investigación' if es else 'Explore my research'}</a><a class="button secondary" href="{cv}">{'Ver CV' if es else 'View CV'}</a></div></div><img class="portrait" src="/assets/profile.jpg" width="400" height="400" alt="Jose L. Abella Gutiérrez"></div></section>
+<section class="hero" id="about"><div class="wrap hero-grid"><div><p class="eyebrow">{"Perfil" if es else "About"}</p><h1>Jose L. Abella Gutiérrez</h1><p class="intro">{e(d["intro"])} {e(d["personal"])}</p><div class="actions"><a class="button" href="{RESEARCH[lang]}">{'Mi investigación' if es else 'Explore my research'}</a><a class="button secondary" href="{cv}">{'Ver CV' if es else 'View CV'}</a></div></div><img class="portrait" src="/assets/profile.jpg" width="400" height="400" alt="Jose L. Abella Gutiérrez"></div></section>
 <section class="section" id="profile-details"><div class="wrap split"><div class="section-title"><h2>{e(d['about_title'])}</h2></div><div class="prose">{''.join('<p>'+e(p)+'</p>' for p in d['about'])}</div></div></section>
 {project_section(lang,preview=True)}
-<section class="section" id="research"><div class="wrap"><p class="eyebrow">{'Investigación' if es else 'Research'}</p><h2>{e(d['research_title'])}</h2><div class="research-grid">{research}</div><div class="actions"><a class="button secondary" href="{cv}">{'Ver CV completo' if es else 'View full CV'}</a></div></div></section>
+<section class="section" id="research"><div class="wrap"><h2>{'Investigación' if es else 'Research'}</h2><div class="research-grid">{research}</div><div class="actions"><a class="button secondary" href="{RESEARCH[lang]}">{'Ver publicaciones' if es else 'View publications'}</a></div></div></section>
 <section class="section archive-teaser"><div class="wrap split"><div><p class="eyebrow">Paleociencia · {'Archivo de divulgación' if es else 'Science communication archive'}</p><h2>{e(d['archive_title'])}</h2></div><div><p>{e(d['archive_intro'])}</p><a class="button" href="/paleociencia/">{'Explorar Paleociencia' if es else 'Explore Paleociencia (Spanish)'}</a><div class="archive-preview">{links}</div></div></div></section>
 <section class="section" id="contact"><div class="wrap split"><div><p class="eyebrow">{'Contacto' if es else 'Contact'}</p><h2>{e(d['contact_title'])}</h2></div><div><p>{e(d['contact_intro'])}</p><a class="contact-email" href="mailto:{e(site['email'])}">{e(site['email'])}</a></div></div></section></main>'''
     return document('Paleoecology, climate & environment' if not es else 'Paleoecología, clima y medio ambiente',body,lang,'/es/' if es else '/',alternate='/' if es else '/es/')
@@ -155,6 +189,8 @@ def cv(lang):
     body=f'''<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow">Curriculum vitae</p><h1>Jose L. Abella Gutiérrez</h1><p>{'Paleoecología · Paleoclima · Medio ambiente' if es else 'Paleoecology · Paleoclimate · Environment'}</p><p class="cv-note">{'CV en inglés · Diciembre de 2026.' if es else 'English CV · December 2026.'}</p><button class="button secondary print-button" data-print>{'Imprimir / guardar PDF' if es else 'Print / save PDF'}</button> <a class="button secondary" href="https://orcid.org/0000-0002-0220-3798">ORCID</a><p class="print-only">{e(site['email'])} · {site['url']}</p></div></section><div class="wrap cv-layout"><nav class="cv-sidebar" aria-label="{'Secciones del CV' if es else 'CV sections'}">{sidebar}</nav><article class="cv-body" lang="en">{content}</article></div></main>'''
     return document('Curriculum vitae',body,lang,'/es/cv.html' if es else '/cv.html',alternate='/cv.html' if es else '/es/cv.html',current='CV')
 
+for lang,path in RESEARCH.items():
+    write(path[1:]+'index.html',research_page(lang))
 write('projects/index.html',projects_page('en'))
 write('es/proyectos/index.html',projects_page('es'))
 write('index.html',home('en'))

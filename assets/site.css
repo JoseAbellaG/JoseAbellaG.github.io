@@ -42,3 +42,15 @@
 @media(max-width:760px){.project{padding-bottom:1.4rem}}
 
 .page-head .button[hidden],.project[hidden],#project-search[hidden]{display:none}
+
+.study-figure{display:block;color:var(--muted);font-size:.84rem;margin-bottom:16px;cursor:zoom-in}
+.study-figure img{width:100%;height:clamp(210px,21vw,290px);object-fit:contain;background:white;margin-bottom:6px}
+.study-figure:hover img{outline:1px solid var(--accent)}
+.study{display:flex;align-items:center;gap:4%;border-top:1px solid var(--line);padding:30px 0}
+.study>div{flex:1;max-width:76ch;min-width:0}
+.study h3{line-height:1.28;margin:10px 0}
+.study h3 a,.topics a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.study .study-figure{width:38%;margin:0}
+.study .study-figure img{height:auto;max-height:350px}
+.topics{column-gap:26px}
+@media(max-width:760px){.study{display:block}.study .study-figure{width:100%}.study-figure img{height:auto;max-height:340px}}
