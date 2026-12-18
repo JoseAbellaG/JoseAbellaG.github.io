@@ -68,21 +68,25 @@ def figure(i,lang):
 def research_page(lang):
     es=lang=='es'
     title='Investigación' if es else 'Research'
-    topics=[r[0] for r in site[lang]['research']]+['Ecología marina' if es else 'Marine ecology']
+    topics=[
+        ('trees','Anillos de árboles y agua' if es else 'Tree rings and water',(0,2)),
+        ('oceans',site[lang]['research'][1][0],(1,)),
+        ('marine-ecology','Ecología marina' if es else 'Marine ecology',(3,))
+    ]
     links=[]
     sections=[]
-    for i,slug in enumerate(['trees','oceans','water','marine-ecology']):
-        links.append(f'<a href="#{slug}">{e(topics[i])}</a>')
+    for slug,heading,group in topics:
+        links.append(f'<a href="#{slug}">{e(heading)}</a>')
         rows=[]
-        for study in studies:
-            if study['topic']!=i: continue
+        for study in sorted(studies,key=lambda x:x['year'],reverse=True):
+            if study['topic'] not in group: continue
             paper=site['research_papers'][study['paper']] if 'paper' in study else study
             url=paper.get('url') or ('https://doi.org/'+paper['doi'] if paper.get('doi') else '')
             name=e(paper.get('title_'+lang) or paper['title'])
             if url: name=f'<a href="{e(url)}">{name}</a>'
-            visual=figure(i,lang) if 'paper' in study else ''
+            visual=figure(study['paper'],lang) if 'paper' in study else ''
             rows.append(f'<article class="study"><div><p class="eyebrow">{study["year"]} · {e(study["author"])}</p><h3>{name}</h3><p>{e(study[lang])}</p></div>{visual}</article>')
-        sections.append(f'<section class="section" id="{slug}"><div class="wrap"><h2>{e(topics[i])}</h2>{"".join(rows)}</div></section>')
+        sections.append(f'<section class="section" id="{slug}"><div class="wrap"><h2>{e(heading)}</h2>{"".join(rows)}</div></section>')
     cv='/es/cv.html' if es else '/cv.html'
     label='Ver CV completo' if es else 'View full CV'
     body=f'<main id="main"><div class="page-head"><div class="wrap"><h1>{title}</h1><div class="actions topics">{"".join(links)}</div></div></div>{"".join(sections)}<div class="wrap"><a class="button secondary" href="{cv}">{label}</a></div></main>'
