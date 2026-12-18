@@ -90,7 +90,7 @@ def research_page(lang):
     es=lang=='es'
     title='Investigación' if es else 'Research'
     topics=[
-        ('trees','Anillos de árboles y agua' if es else 'Tree rings and water',(0,2)),
+        ('trees','Anillos de árboles y agua' if es else 'Tree rings & Water',(0,2)),
         ('oceans',site[lang]['research'][1][0],(1,)),
         ('marine-ecology','Ecología marina' if es else 'Marine ecology',(3,))
     ]
