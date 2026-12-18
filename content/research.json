@@ -80,9 +80,9 @@
     "en": "Organic carbon and carbonate in sediments from the San Lázaro Basin followed opposite trends over two millennia. At shorter time scales, the records showed fluctuations similar to those associated with El Niño.",
     "es": "El carbono orgánico y los carbonatos de los sedimentos de la cuenca de San Lázaro siguieron tendencias opuestas durante dos milenios. A escalas más cortas, los registros mostraron fluctuaciones similares a las asociadas con El Niño.",
     "image": {
-      "file": "productivity.png",
-      "en": "Spring and fall sea temperatures along Baja California",
-      "es": "Temperatura del mar en primavera y otoño frente a Baja California"
+      "file": "productivity-s1.png",
+      "en": "Red lines connect matching layers in photographs and X-rays of sediment cores",
+      "es": "Las líneas rojas conectan capas equivalentes en fotografías y radiografías de testigos de sedimento"
     }
   },
   {
@@ -149,9 +149,9 @@
     "en": "A fish caught at a depth of 200 metres between Cap de Favàritx and Cap Negre provided the first documented record of Pontinus kuhlii in Menorcan waters.",
     "es": "Un ejemplar capturado a 200 metros de profundidad entre los cabos de Favàritx y Negre permitió documentar por primera vez la presencia de Pontinus kuhlii en aguas de Menorca.",
     "image": {
-      "file": "pontinus.png",
-      "en": "Map locating Menorca in the western Mediterranean",
-      "es": "Localización de Menorca en el Mediterráneo occidental"
+      "file": "pontinus-2.png",
+      "en": "Side view of the Pontinus kuhlii specimen caught off Menorca",
+      "es": "Vista lateral del ejemplar de Pontinus kuhlii capturado en aguas de Menorca"
     }
   }
 ]
