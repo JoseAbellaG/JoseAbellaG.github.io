@@ -23,7 +23,7 @@
     "photo": "guadalupe.webp",
     "active": true,
     "es": [
-      "Guadalupe floods",
+      "Inundaciones del río Guadalupe",
       "¿Hasta qué punto son excepcionales las inundaciones extremas?",
       "Las inundaciones de julio de 2025 en el río Guadalupe, Texas, ofrecen una oportunidad para investigar la historia de estos fenómenos. Estudiamos los anillos de crecimiento de los cipreses afectados para identificar inundaciones pasadas y comprender mejor su frecuencia y magnitud."
     ],
@@ -48,6 +48,21 @@
       "Aridity Gradients",
       "How does global change affect your region’s climate?",
       "Climate change affects regions differently. We combine records of past climates with climate models to study how abrupt changes shifted the boundaries between dry and humid regions in the south-central United States."
+    ]
+  },
+  {
+    "org": "Winn Family UT Field Station",
+    "icon": "flood",
+    "active": false,
+    "es": [
+      "Ciprés calvo en sistemas kársticos",
+      "¿Cómo influye el agua subterránea en el crecimiento del ciprés calvo?",
+      "Estudiamos cómo la circulación del agua en las rocas calizas modifica la señal del clima que registran los anillos de crecimiento del ciprés calvo."
+    ],
+    "en": [
+      "Bald Cypress in Karst Systems",
+      "How does groundwater influence bald cypress growth?",
+      "We study how water moving through limestone shapes the climate signal recorded in bald cypress tree rings."
     ]
   },
   {

@@ -81,7 +81,7 @@ def project_section(lang,active=True,preview=False):
         cards.append(f'''<article class="research-item project">
 {visual}
 <h3>{e(name)}</h3>{prompt}<p>{e(summary)}</p>
-<div class="research-paper"><p>{e(item['org'])} · {e(item['year'])}</p></div></article>''')
+<div class="research-paper"><p>{e(item['org'])}{' · ' + e(item['year']) if item.get('year') else ''}</p></div></article>''')
     action=''
     if preview:
         href='/es/proyectos/' if es else '/projects/'
