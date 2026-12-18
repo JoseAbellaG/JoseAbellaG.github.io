@@ -126,7 +126,12 @@
     "author": "Manent-Sintes & Abella-Gutiérrez",
     "title": "Population biology of Palaemon adspersus in Fornells Bay",
     "en": "Female prawns grew faster and reached larger sizes than males in Fornells Bay. We found females carrying eggs from March to August, but they were rare at the sampling site.",
-    "es": "En la bahía de Fornells, las hembras de esta especie de camarón crecían más rápido y alcanzaban mayor tamaño que los machos. Encontramos hembras con huevos de marzo a agosto, aunque eran escasas en la zona de muestreo."
+    "es": "En la bahía de Fornells, las hembras de esta especie de camarón crecían más rápido y alcanzaban mayor tamaño que los machos. Encontramos hembras con huevos de marzo a agosto, aunque eran escasas en la zona de muestreo.",
+    "image": {
+      "file": "palaemon.webp",
+      "es": "Detalle de Palaemon adspersus y muestreo desde una embarcación en la bahía de Fornells",
+      "en": "Close-up of Palaemon adspersus and sampling from a boat in Fornells Bay"
+    }
   },
   {
     "topic": 3,
