@@ -13,7 +13,25 @@ concepts = [x for x in archive if x['tipo'] == 'page']
 e = html.escape
 written = []
 
+# Preserve source spellings, including historical forms in the blog.
+SPECIES = re.compile(
+    r'\b(?:Atherina boyeri|Balaenoptera musculus|Carpobrotus edulis|Cymodocea nodosa|'
+    r'Eubalena glacialis|Globigerina bulloides|Grewingkia canadensis|(?:Homo|H\.) sapiens|'
+    r'Microtus oeconomus|(?:Palaemon|P\.) (?:adspersus|adpersus|serratus|elegans|longirrostris)|'
+    r'Paranthopus bosei|Pinus attenautta|Pontinus kuhlii|Syngnathus abaster|'
+    r'Taxodium distichu[mn]|Tyrann?osaurus rex|Palaemon|Zostera marina|Branta bernicla(?: nigricans)?)\b',
+    re.I)
+
+def italicize_species(page):
+    # Only format visible text. Keep existing emphasis and attributes intact.
+    parts=re.split(r'(<head>.*?</head>|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<em\b[^>]*>.*?</em>|<i\b[^>]*>.*?</i>|<[^>]+>)',page,flags=re.S|re.I)
+    for i in range(0,len(parts),2):
+        parts[i]=SPECIES.sub(r'<em>\g<0></em>',parts[i])
+    return ''.join(parts)
+
 def write(path, text):
+    if path.endswith('.html'):
+        text=italicize_species(text)
     dest = ROOT / path
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text, encoding='utf-8')
@@ -62,8 +80,11 @@ figures=[
 
 def figure(i,lang):
     name,en,es=figures[i]
-    url=f'/assets/{name}.png'
-    return f'<a class="study-figure" href="{url}"><img loading="lazy" src="{url}" alt="{e(es if lang=="es" else en)}"></a>'
+    return study_image(name+'.png',es if lang=='es' else en)
+
+def study_image(filename,alt):
+    url='/assets/'+e(filename)
+    return f'<a class="study-figure" href="{url}"><img loading="lazy" src="{url}" alt="{e(alt)}"></a>'
 
 def research_page(lang):
     es=lang=='es'
@@ -85,6 +106,8 @@ def research_page(lang):
             name=e(paper.get('title_'+lang) or paper['title'])
             if url: name=f'<a href="{e(url)}">{name}</a>'
             visual=figure(study['paper'],lang) if 'paper' in study else ''
+            if 'image' in study:
+                visual=study_image(study['image']['file'],study['image'][lang])
             rows.append(f'<article class="study"><div><p class="eyebrow">{study["year"]} · {e(study["author"])}</p><h3>{name}</h3><p>{e(study[lang])}</p></div>{visual}</article>')
         sections.append(f'<section class="section" id="{slug}"><div class="wrap"><h2>{e(heading)}</h2>{"".join(rows)}</div></section>')
     cv='/es/cv.html' if es else '/cv.html'
