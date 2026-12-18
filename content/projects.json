@@ -3,7 +3,8 @@
     "year": "2025",
     "org": "Edwards Aquifer Authority",
     "icon": "water",
-    "photo": "edwards.webp",
+    "photo": "edwards-906.webp",
+    "show_full_photo": true,
     "active": true,
     "es": [
       "Acuífero Edwards",

@@ -76,7 +76,8 @@ def project_section(lang,active=True,preview=False):
         icon=symbols[item['icon']]
         visual=f'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="{icon}"/></svg>'
         if preview and item.get('photo'):
-            visual=f'<img src="/assets/{item["photo"]}" alt="" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:20px">'
+            fit='contain' if item.get('show_full_photo') else 'cover'
+            visual=f'<img src="/assets/{item["photo"]}" alt="" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:{fit};margin-bottom:20px">'
         prompt=f'<p class="prompt">{e(question)}</p>' if question else ''
         cards.append(f'''<article class="research-item project">
 {visual}
