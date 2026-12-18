@@ -55,31 +55,30 @@ def document(title, body, lang='en', path='/', description='', alternate=None, c
 RESEARCH={'en':'/research/', 'es':'/es/investigacion/'}
 studies=json.loads((ROOT/'content/research.json').read_text(encoding='utf8'))
 figures=[
-    ('chiricahua', '4', 'Drought in the Chiricahua Mountains and ocean oscillations', 'Sequías en las montañas Chiricahua y oscilaciones oceánicas'),
-    ('california', '1', 'Spring and fall sea surface temperatures off Baja California', 'Temperatura superficial del mar en primavera y otoño frente a Baja California'),
-    ('streamwater', '4B', 'Municipal water, strontium ratios and urban growth', 'Agua municipal, isótopos de estroncio y crecimiento urbano')
+    ('chiricahua', 'Drought in the Chiricahua Mountains and ocean oscillations', 'Sequías en las montañas Chiricahua y oscilaciones oceánicas'),
+    ('california', 'Spring and fall sea surface temperatures off Baja California', 'Temperatura superficial del mar en primavera y otoño frente a Baja California'),
+    ('streamwater', 'Municipal water, strontium ratios and urban growth', 'Agua municipal, isótopos de estroncio y crecimiento urbano')
 ]
 
 def figure(i,lang):
-    name,num,en,es=figures[i]
+    name,en,es=figures[i]
     url=f'/assets/{name}.png'
-    label=('Figura ' if lang=='es' else 'Figure ')+num
-    return f'<a class="study-figure" href="{url}"><img loading="lazy" src="{url}" alt="{e(es if lang=="es" else en)}"><span>{label}</span></a>'
+    return f'<a class="study-figure" href="{url}"><img loading="lazy" src="{url}" alt="{e(es if lang=="es" else en)}"></a>'
 
 def research_page(lang):
     es=lang=='es'
     title='Investigación' if es else 'Research'
-    topics=[r[0] for r in site[lang]['research']]+['Ecología marina de Menorca' if es else 'Marine ecology of Menorca']
+    topics=[r[0] for r in site[lang]['research']]+['Ecología marina' if es else 'Marine ecology']
     links=[]
     sections=[]
-    for i,slug in enumerate(['trees','oceans','water','menorca']):
+    for i,slug in enumerate(['trees','oceans','water','marine-ecology']):
         links.append(f'<a href="#{slug}">{e(topics[i])}</a>')
         rows=[]
         for study in studies:
             if study['topic']!=i: continue
             paper=site['research_papers'][study['paper']] if 'paper' in study else study
             url=paper.get('url') or ('https://doi.org/'+paper['doi'] if paper.get('doi') else '')
-            name=e(paper['title'])
+            name=e(paper.get('title_'+lang) or paper['title'])
             if url: name=f'<a href="{e(url)}">{name}</a>'
             visual=figure(i,lang) if 'paper' in study else ''
             rows.append(f'<article class="study"><div><p class="eyebrow">{study["year"]} · {e(study["author"])}</p><h3>{name}</h3><p>{e(study[lang])}</p></div>{visual}</article>')
