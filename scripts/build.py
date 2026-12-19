@@ -81,7 +81,7 @@ def metadata(title, lang, path, description, alternate):
     if not home:
         title+=' | '+('Paleociencia' if path.startswith('/paleociencia/') and path!='/paleociencia/' else name)
     desc=' '.join(desc.split())
-    card=base+'/assets/profile-card-'+lang+'.jpg'
+    card=base+'/assets/profile-environment-'+lang+'.jpg'
     alt=name+' · '+site[lang]['role']
     person={'@type':'Person','@id':base+'/#person','name':name,'alternateName':['Jose Luis Abella Gutiérrez','J. Abella-Gutiérrez'],
             'url':base+'/','image':base+'/assets/profile.jpg','jobTitle':'Paleoecólogo y consultor independiente' if es else 'Paleoecologist and independent consultant',
