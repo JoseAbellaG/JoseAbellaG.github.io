@@ -95,6 +95,7 @@ def metadata(title, lang, path, description, alternate):
     if article: page.update(headline=title.split(' | ')[0],image=card)
     data=json.dumps({'@context':'https://schema.org','@graph':[web,person,page]},ensure_ascii=False).replace('<',r'\u003c')
     tags=[f'<title>{e(title)}</title>',f'<meta name="description" content="{e(desc)}">',f'<link rel="canonical" href="{e(url)}">']
+    if path=='/': tags.append('<meta name="google-site-verification" content="V5ulGLlr90UfENEeE_ISisdQ_TXSVYYxgS5prU5AZWU" />')
     if path=='/404.html': tags.append('<meta name="robots" content="noindex">')
     if alternate:
         en,spanish=(alternate,path) if es else (path,alternate)
