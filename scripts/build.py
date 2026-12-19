@@ -59,13 +59,57 @@ def header(lang='en', alternate=None, current=''):
 def footer(lang='en'):
     return f'''<footer class="site-footer"><div class="wrap footer-inner"><span>Jose L. Abella Gutiérrez · {'Paleoecología, clima y medio ambiente' if lang=='es' else 'Paleoecology, climate & environment'}</span><span><a href="mailto:{e(site['email'])}">Email</a></span></div></footer>'''
 
+SEO = {
+    '/': ('Jose L. Abella Gutiérrez | Paleoecologist & Climate Consultant', 'Independent consultant in climate and water data analysis. I use tree rings and marine sediments to assess drought risk and support climate adaptation.'),
+    '/es/': ('Jose L. Abella Gutiérrez | Paleoecólogo y consultor climático', 'Consultoría independiente en clima y agua. Analizo datos ambientales, anillos de árboles y sedimentos marinos para evaluar sequías y apoyar la adaptación climática.'),
+    '/research/': ('Research in hydroclimate and marine ecology', 'Explore research by Jose L. Abella Gutiérrez on drought, water quality, Pacific climate variability and marine ecology, with figures and links to publications.'),
+    '/es/investigacion/': ('Investigación en hidroclima y ecología marina', 'Artículos de Jose L. Abella Gutiérrez sobre sequías, calidad del agua, clima del Pacífico y ecología marina, con figuras y enlaces a las publicaciones.'),
+    '/projects/': ('Climate and water projects', 'Explore projects on the Edwards Aquifer, Guadalupe River floods and aridity gradients, plus earlier work in paleoceanography and marine ecology.'),
+    '/es/proyectos/': ('Proyectos de clima y agua', 'Proyectos sobre el acuífero Edwards, las inundaciones del río Guadalupe y los gradientes de aridez, además de estudios de paleoceanografía y ecología marina.'),
+    '/cv.html': ('CV | Paleoecology and climate science', 'Education, research experience, scientific publications, funding and presentations by Jose L. Abella Gutiérrez, paleoecologist and independent consultant.'),
+    '/es/cv.html': ('Currículum | Paleoecología y clima', 'Formación, trayectoria investigadora, publicaciones, proyectos y congresos de Jose L. Abella Gutiérrez. Currículum completo en inglés disponible para imprimir.')
+}
+
+def metadata(title, lang, path, description, alternate):
+    base=site['url']
+    url=base+path
+    name=site['name']
+    es=lang=='es'
+    home=path in ('/','/es/')
+    article=path.startswith('/paleociencia/articulos/')
+    title,desc=SEO.get(path,(title,description or site[lang]['intro']))
+    if not home:
+        title+=' | '+('Paleociencia' if path.startswith('/paleociencia/') and path!='/paleociencia/' else name)
+    desc=' '.join(desc.split())
+    card=base+'/assets/profile-card-'+lang+'.jpg'
+    alt=name+' · '+site[lang]['role']
+    person={'@type':'Person','@id':base+'/#person','name':name,'alternateName':['Jose Luis Abella Gutiérrez','J. Abella-Gutiérrez'],
+            'url':base+'/','image':base+'/assets/profile.jpg','jobTitle':'Paleoecólogo y consultor independiente' if es else 'Paleoecologist and independent consultant',
+            'description':site[lang]['intro'],'sameAs':[site['github'],'https://orcid.org/0000-0002-0220-3798','https://www.linkedin.com/in/jose-abella-guti%C3%A9rrez-ph-d-60061baa'],
+            'knowsAbout':(['Paleoecología','Dendrocronología','Hidroclima','Paleoceanografía','Ecología marina','Análisis de datos ambientales'] if es else
+                          ['Paleoecology','Dendrochronology','Hydroclimate','Paleoceanography','Marine ecology','Environmental data analysis'])}
+    who={'@id':person['@id']}
+    web={'@type':'WebSite','@id':base+'/#website','url':base+'/','name':name,'inLanguage':['en','es'],'publisher':who}
+    page={'@type':'ProfilePage' if home else 'BlogPosting' if article else 'WebPage','@id':url+'#page','url':url,'name':title,'description':desc,'inLanguage':lang,'author':who,'isPartOf':{'@id':web['@id']}}
+    if home: page['mainEntity']=who
+    if article: page.update(headline=title.split(' | ')[0],image=card)
+    data=json.dumps({'@context':'https://schema.org','@graph':[web,person,page]},ensure_ascii=False).replace('<',r'\u003c')
+    tags=[f'<title>{e(title)}</title>',f'<meta name="description" content="{e(desc)}">',f'<link rel="canonical" href="{e(url)}">']
+    if path=='/404.html': tags.append('<meta name="robots" content="noindex">')
+    if alternate:
+        en,spanish=(alternate,path) if es else (path,alternate)
+        for code,target in [('en',en),('es',spanish),('x-default',en)]:
+            tags.append(f'<link rel="alternate" hreflang="{code}" href="{base}{e(target)}">')
+    og={'title':title,'description':desc,'url':url,'type':'article' if article else 'website','site_name':name,'locale':'es_ES' if es else 'en_US','image':card,'image:width':'1200','image:height':'630','image:type':'image/jpeg','image:alt':alt}
+    tags.extend(f'<meta property="og:{k}" content="{e(v)}">' for k,v in og.items())
+    tags.extend(f'<meta name="twitter:{k}" content="{e(v)}">' for k,v in dict(card='summary_large_image',title=title,description=desc,image=card,**{'image:alt':alt}).items())
+    tags.append(f'<script type="application/ld+json">{data}</script>')
+    return '\n'.join(tags)
+
 def document(title, body, lang='en', path='/', description='', alternate=None, current=''):
     return f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | Jose L. Abella Gutiérrez</title><meta name="description" content="{e(description or site[lang]['intro'])}">
-<link rel="canonical" href="{site['url']}{path}">
-{f'<link rel="alternate" hreflang="{ "en" if lang=="es" else "es" }" href="{site["url"]}{alternate}">' if alternate else ''}
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description or site[lang]['intro'])}"><meta property="og:type" content="website"><meta property="og:url" content="{site['url']}{path}"><meta property="og:image" content="{site['url']}{'/assets/profile.jpg' if path in ('/', '/es/') else site['landscape']}">
+{metadata(title,lang,path,description,alternate)}
 <meta name="theme-color" content="#234f43"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=research1"><script defer src="/assets/site.js?v=projects1"></script>
 </head><body>{header(lang,alternate,current)}{body}{footer(lang)}</body></html>'''
 
@@ -200,7 +244,7 @@ def article(x):
     # Remove legacy empty wrappers and keep the original article wording and credits.
     for _ in range(4):content=re.sub(r'<(div|span|p)>\s*</\1>','',content)
     body=f'''<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow"><a href="/paleociencia/">Paleociencia</a> · {'Archivo' if is_post else 'Conceptos'}</p><h1>{e(x['titulo'])}</h1><p class="date">{date}</p></div></section><div class="article-wrap"><aside class="archive-note">{'Artículo original del archivo de Paleociencia (2016–2017). Se conserva su contenido y las referencias de aquella publicación.' if is_post else 'Contenido de divulgación conservado del sitio original de Paleociencia.'}</aside><article class="article-body">{content}</article><nav class="article-nav" aria-label="Navegación del archivo"><a href="/paleociencia/">Todos los artículos</a><a href="#main">Volver al inicio</a></nav></div></main>'''
-    return path,document(x['titulo'],body,'es',path,description=x['text'][:160],current='Paleociencia blog')
+    return path,document(x['titulo'],body,'es',path,description=x['text'] if len(x['text'])<=160 else x['text'][:157].rsplit(' ',1)[0]+'…',current='Paleociencia blog')
 
 def cv(lang):
     es=lang=='es'
